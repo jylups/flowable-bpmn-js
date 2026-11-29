@@ -138,6 +138,51 @@ describe('write as read', function() {
     });
 
 
+    it('saves a model renamed and undone as before the rename', async function() {
+
+      // given
+      const { instance } = create(Modeler);
+      await instance.importXML(xml);
+
+      const { xml: before } = await instance.saveXML({ format: true });
+      const subProcess = instance.get('elementRegistry').get('cancelSubProcess');
+
+      // when
+      instance.get('modeling').updateProperties(subProcess, { name: 'Cancel Lead' });
+      const renamed = parse((await instance.saveXML()).xml);
+
+      // bpmn-js gave the shape an empty label, which the undo keeps
+      expect(subProcess.di.label).toBeDefined();
+
+      instance.get('commandStack').undo();
+      const { xml: undone } = await instance.saveXML({ format: true });
+
+      // then
+      expect(byId(renamed, BPMN, 'subProcess', 'cancelSubProcess').getAttribute('name')).toBe('Cancel Lead');
+      expect(shapeOf(renamed, 'cancelSubProcess').getElementsByTagNameNS(BPMNDI, 'BPMNLabel').length).toBe(0);
+      expect(undone).toBe(before);
+    });
+
+
+    it('keeps the labels the file has', async function() {
+
+      // given
+      const labelled = xml.replace(
+        '<omgdc:Bounds height="40.0" width="40.0" x="200.0" y="95.0"></omgdc:Bounds>',
+        '<omgdc:Bounds height="40.0" width="40.0" x="200.0" y="95.0"></omgdc:Bounds><bpmndi:BPMNLabel></bpmndi:BPMNLabel>'
+      );
+
+      const { instance } = create(Modeler);
+      await instance.importXML(labelled);
+
+      // when
+      const document = parse((await instance.saveXML()).xml);
+
+      // then
+      expect(shapeOf(document, 'decision').getElementsByTagNameNS(BPMNDI, 'BPMNLabel').length).toBe(1);
+    });
+
+
     it('writes a subprocess the user collapsed as collapsed', async function() {
 
       // given

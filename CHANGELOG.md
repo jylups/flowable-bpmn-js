@@ -4,6 +4,10 @@ All notable changes to this package are documented here.
 
 ## Unreleased
 
+## 0.1.3
+
+* `FIX`: don't write the empty `bpmndi:BPMNLabel` bpmn-js gives a shape when an element is renamed, where the file's shape had no label, so a rename that is undone saves the model as before ([jylups/bpmn-js-env#105](https://github.com/jylups/bpmn-js-env/issues/105))
+
 ## 0.1.2
 
 * `FIX`: save an unedited Flowable Design model as it was read: an expanded subprocess shape without `isExpanded` opens expanded and its children keep their shapes on the process' plane (instead of moving to a new diagram), `isMarkerVisible` isn't added to exclusive gateway shapes, and values equal to the default (`typeLanguage`, `expressionLanguage`, `isInterrupting="true"`) are kept ([jylups/bpmn-js-env#105](https://github.com/jylups/bpmn-js-env/issues/105))
