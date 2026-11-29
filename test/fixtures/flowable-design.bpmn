@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:flowable="http://flowable.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://flowable.org/test" exporter="Flowable Design" exporterVersion="2025.2.04">
+  <process id="acceptLead" name="Accept Lead" isExecutable="true">
+    <startEvent id="start"></startEvent>
+    <exclusiveGateway id="decision" name="Decision"></exclusiveGateway>
+    <endEvent id="end"></endEvent>
+    <sequenceFlow id="flow1" sourceRef="start" targetRef="decision"></sequenceFlow>
+    <sequenceFlow id="flow2" sourceRef="decision" targetRef="end"></sequenceFlow>
+    <subProcess id="cancelSubProcess" name="Cancel" triggeredByEvent="true">
+      <startEvent id="cancelStart" name="Cancel Message" isInterrupting="true">
+        <messageEventDefinition messageRef="cancelMessage"></messageEventDefinition>
+      </startEvent>
+      <endEvent id="cancelEnd"></endEvent>
+      <sequenceFlow id="cancelFlow" sourceRef="cancelStart" targetRef="cancelEnd"></sequenceFlow>
+    </subProcess>
+  </process>
+  <message id="cancelMessage" name="cancel"></message>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_acceptLead">
+    <bpmndi:BPMNPlane bpmnElement="acceptLead" id="BPMNPlane_acceptLead">
+      <bpmndi:BPMNShape bpmnElement="start" id="BPMNShape_start">
+        <omgdc:Bounds height="30.0" width="30.0" x="100.0" y="100.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="decision" id="BPMNShape_decision">
+        <omgdc:Bounds height="40.0" width="40.0" x="200.0" y="95.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="end" id="BPMNShape_end">
+        <omgdc:Bounds height="28.0" width="28.0" x="300.0" y="101.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="cancelSubProcess" id="BPMNShape_cancelSubProcess">
+        <omgdc:Bounds height="180.0" width="400.0" x="100.0" y="250.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="cancelStart" id="BPMNShape_cancelStart">
+        <omgdc:Bounds height="30.0" width="30.0" x="150.0" y="320.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="cancelEnd" id="BPMNShape_cancelEnd">
+        <omgdc:Bounds height="28.0" width="28.0" x="400.0" y="321.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="flow1" id="BPMNEdge_flow1">
+        <omgdi:waypoint x="130.0" y="115.0"></omgdi:waypoint>
+        <omgdi:waypoint x="200.0" y="115.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow2" id="BPMNEdge_flow2">
+        <omgdi:waypoint x="240.0" y="115.0"></omgdi:waypoint>
+        <omgdi:waypoint x="300.0" y="115.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="cancelFlow" id="BPMNEdge_cancelFlow">
+        <omgdi:waypoint x="180.0" y="335.0"></omgdi:waypoint>
+        <omgdi:waypoint x="400.0" y="335.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

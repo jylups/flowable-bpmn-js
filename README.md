@@ -24,6 +24,7 @@ All three read and write models as Flowable needs them:
 - **Unknown elements:** `flowable:*` elements the descriptor doesn't define are kept.
 - **References by code or name:** an `errorRef`, `messageRef`, `signalRef` or `escalationRef` gets the definition Flowable reads it as.
 - **Saving:** everything is written with the `flowable` prefix.
+- **As read:** an unedited model is saved as it was read. A subprocess shape without `isExpanded` (as Flowable Design writes expanded subprocesses) opens expanded when its children are drawn with it, and isn't given the attribute; gateway shapes aren't given `isMarkerVisible`; values equal to the default, such as `typeLanguage` or `isInterrupting="true"`, are kept.
 
 They take the same options as their bpmn-js counterparts. `moddleExtensions` and `additionalModules` add to what is built in.
 
