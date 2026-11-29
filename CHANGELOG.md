@@ -4,6 +4,10 @@ All notable changes to this package are documented here.
 
 ## Unreleased
 
+## 0.1.2
+
+* `FIX`: save an unedited Flowable Design model as it was read: an expanded subprocess shape without `isExpanded` opens expanded and its children keep their shapes on the process' plane (instead of moving to a new diagram), `isMarkerVisible` isn't added to exclusive gateway shapes, and values equal to the default (`typeLanguage`, `expressionLanguage`, `isInterrupting="true"`) are kept ([jylups/bpmn-js-env#105](https://github.com/jylups/bpmn-js-env/issues/105))
+
 ## 0.1.1
 
 * `FIX`: build the browser distro with `@jylups/flowable-bpmn-moddle` 0.1.1, and require it, so the bundles read the edge dockers Flowable writes on every `bpmndi:BPMNEdge` (`flowable:sourceDockerX`, `sourceDockerY`, `targetDockerX`, `targetDockerY`) without an import warning for each ([jylups/bpmn-js-env#104](https://github.com/jylups/bpmn-js-env/issues/104))
